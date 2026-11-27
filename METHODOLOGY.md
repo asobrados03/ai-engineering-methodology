@@ -10,6 +10,8 @@ Esta metodología toma como punto de partida el documento *Guía de Desarrollo d
 
 A partir de ahí, incorpora las capacidades de memoria persistente, revisión especializada y automatización progresiva del concepto Software Factory.
 
+> **Estado de implementación (v1):** están disponibles las siete Skills (`skills/`) y el adaptador OpenCode (`adapters/opencode/`). El `global-brain/`, las `templates/` y los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de la v1. La estructura real y las decisiones vigentes están en `README.md`.
+
 La metodología tendrá cuatro objetivos:
 
 1. Mantener el criterio de ingeniería del desarrollador como elemento central.
@@ -448,11 +450,11 @@ Procedimiento:
 1. Consultar el plan y el contexto relevante.
 2. Escribir un solo test.
 3. Comprobar que falla por la razón correcta.
-4. Commit de seguridad.
+4. Punto de commit de seguridad: el agente lo propone; lo ejecuta el desarrollador.
 5. Implementar el código mínimo.
 6. Ejecutar el test.
 7. Revisar el diff.
-8. Commit.
+8. Punto de commit: el agente lo propone; lo ejecuta el desarrollador.
 9. Refactorizar únicamente cuando esté justificado y autorizado.
 10. Repetir hasta completar la historia.
 

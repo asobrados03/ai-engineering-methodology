@@ -16,7 +16,7 @@ Un informe de entrega en Markdown que registra:
 - Si no hay cambios pendientes, se informa sin generar una entrega vacía.
 
 ## Relación con Review y Brain
-- **Requires: #11 (Review)**. Release depende de los resultados de Review antes de reportar una entrega como lista.
+- **Requires: Review**. Release depende de los resultados de Review antes de reportar una entrega como lista.
 - Si `.ai/BRAIN.md` existe, puede consultarse como contexto adicional, pero no es requisito.
 
 ## Límites estrictos

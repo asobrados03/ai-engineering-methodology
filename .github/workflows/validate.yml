@@ -1,0 +1,33 @@
+name: Validate methodology
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validar núcleos y adaptadores
+        run: python scripts/validate.py
+
+      - name: Probar instalación en un consumidor
+        run: |
+          mkdir -p "$RUNNER_TEMP/consumer"
+          bash ./setup.sh "$RUNNER_TEMP/consumer"
+          test "$(find "$RUNNER_TEMP/consumer/.opencode/skills" -name SKILL.md | wc -l)" -eq 7
+          if grep -Rq '<canonical_repo_path>' "$RUNNER_TEMP/consumer/.opencode/skills"; then
+            echo "Quedó un placeholder canonical_repo_path sin resolver" >&2
+            exit 1
+          fi

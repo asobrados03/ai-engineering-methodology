@@ -13,14 +13,19 @@ Este repositorio no es un laboratorio de experimentos: aquí vive solo la defini
 - `METHODOLOGY.md`: metodología v1.0. Es la fuente canónica del documento; el fichero externo `Metodología AI-Augmented Software Engineering.md` queda como copia sincronizada.
 - Núcleo portable y adaptador OpenCode disponibles para las siete Skills: `project-init`, `backlog`, `story`, `pair`, `brain`, `review` y `release`.
 - `backlog`, `story` y `pair` se portaron el 2026-11-27 desde `agent-engineering-lab` sin modificar su contenido metodológico: se conserva el texto original en inglés y el cambio fue estructural (núcleo sin frontmatter + adaptador que delega).
-- Publicación en GitHub pendiente: se realizará tras validar la implementación en el laboratorio de referencia (`agent-engineering-lab`).
+- Publicación en GitHub: repositorio listo para el push inicial como **v1.0.0** (sin publicar todavía). La validación en el laboratorio de referencia (`agent-engineering-lab`) se hará después de la publicación.
 
 ## Estructura real
 
 ```
 ai-engineering-methodology/
 ├── README.md
+├── LICENSE                       ← MIT
+├── .gitignore
+├── .github/workflows/validate.yml  ← check de CI en push y PR
 ├── METHODOLOGY.md
+├── setup.ps1 / setup.sh          ← instalación de adaptadores en un consumidor
+├── scripts/validate.py           ← coherencia núcleo/adaptador
 ├── skills/                       ← núcleo portable, sin frontmatter de herramienta
 │   ├── project-init/SKILL.md
 │   ├── backlog/SKILL.md
@@ -40,6 +45,38 @@ ai-engineering-methodology/
 ```
 
 `templates/` y `global-brain/` no existen todavía: las plantillas y el Global Brain quedan fuera del alcance de la v1.
+
+## Puesta en marcha en un proyecto consumidor
+
+Desde la raíz de este repositorio canónico, indicando el proyecto donde se van a usar las Skills:
+
+```powershell
+.\setup.ps1 -Target "C:\ruta\al\proyecto-consumidor"
+```
+
+En macOS/Linux:
+
+```bash
+./setup.sh /ruta/al/proyecto-consumidor
+```
+
+Los scripts copian los siete adaptadores a `.opencode/skills/<skill>/SKILL.md` del consumidor y sustituyen el placeholder `canonical_repo_path` por la ruta real de este repositorio. Los archivos existentes **no se sobrescriben**: usa `-Force` (PowerShell) o `FORCE=1` (bash) para reemplazarlos.
+
+Procedimiento manual equivalente: copiar cada adaptador a `.opencode/skills/<skill>/SKILL.md` y sustituir `canonical_repo_path` y `<canonical_repo_path>` por la ruta local del repositorio canónico. No se usan enlaces simbólicos ni se guarda una copia del núcleo en el consumidor.
+
+Después, invocar explícitamente `project-init` sobre el repositorio objetivo para generar su `.ai/BRAIN.md`. Las demás Skills se invocan también de forma explícita.
+
+## Validación
+
+Antes de publicar o tras modificar una Skill, comprobar que los siete núcleos y sus adaptadores siguen siendo coherentes:
+
+```bash
+python scripts/validate.py
+```
+
+La comprobación verifica que existe cada par núcleo/adaptador, que el núcleo no tiene frontmatter, que el adaptador declara `name`, `description` y `disable-model-invocation: true`, y que delega en `<canonical_repo_path>/skills/<skill>/SKILL.md`. Devuelve código de salida 1 si encuentra algún problema.
+
+El workflow `.github/workflows/validate.yml` ejecuta esa comprobación en cada push y pull request y, además, prueba `setup.sh` en Ubuntu: instala los siete adaptadores en un consumidor temporal y verifica que no quede ningún placeholder sin resolver. Así se valida también la rama Linux, que no se puede probar desde Windows.
 
 ## Las siete Skills y su estado
 

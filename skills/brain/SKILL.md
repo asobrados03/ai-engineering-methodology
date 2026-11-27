@@ -11,7 +11,7 @@ Ruta al repositorio objetivo y, opcionalmente, el tema o conocimiento a registra
 - Para actualizaciones: el índice `.ai/BRAIN.md` actualizado con el nuevo conocimiento, manteniendo entradas previas y marcando como obsoletas o pendientes de confirmación cuando proceda.
 
 ## Relación con Project-Init
-- **Requires: #5 (Project-Init)**. Project-Init crea `.ai/BRAIN.md`. Brain asume que ya existe y construye sobre él.
+- **Requires: Project-Init**. Project-Init crea `.ai/BRAIN.md`. Brain asume que ya existe y construye sobre él.
 - Si `.ai/BRAIN.md` no existe, Brain detecta su ausencia y comunica que es necesario inicializar la memoria con Project-Init antes de ejecutar Brain.
 - Brain no reinterpreta el repositorio desde cero; construye sobre el índice existente.
 

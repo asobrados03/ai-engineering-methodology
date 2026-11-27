@@ -1,0 +1,19 @@
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.bak
+.idea/
+.vscode/
+
+# Entornos y dependencias locales
+.env
+.env.*
+*.local
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
