@@ -1,9 +1,3 @@
----
-name: brain
-description: Consulta y actualiza el índice de memoria persistente del proyecto (`.ai/BRAIN.md`).
-disable-model-invocation: true
----
-
 # Skill Brain — Núcleo portable
 
 ## Responsabilidad

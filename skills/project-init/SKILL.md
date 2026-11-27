@@ -49,6 +49,7 @@ Cada hallazgo se escribe con la ruta de su fuente. Si la fuente no existe, se ma
   - Reglas de memoria
 - Cada sección contiene «Ver: <ruta>» si hay fuente, o «No documentado».
 - La estructura es referencia: si una categoría no aplica al repositorio, se marca como ausente y no se fuerza su creación.
+- La décima sección «Historias cerradas» no la crea Project-Init: la añade Brain durante el Knowledge Update al cerrar la primera historia (decisión de la auditoría v1, 2026-11-27).
 
 ## Reglas de salida
 - Generar únicamente `.ai/BRAIN.md`.
