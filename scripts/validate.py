@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida la coherencia entre el núcleo portable y los adaptadores OpenCode.
+"""Valida la coherencia entre núcleos, adaptadores y plantillas de uso.
 
 Uso:
     python scripts/validate.py [--root RUTA_AL_REPO]
@@ -10,7 +10,9 @@ Comprobaciones:
   - el adaptador tiene frontmatter válido con name, description y
     disable-model-invocation: true;
   - el adaptador delega en la ruta canónica del núcleo y conserva el
-    placeholder canonical_repo_path para el instalador.
+    placeholder canonical_repo_path para el instalador;
+  - existe un prompt de ejemplo por Skill que apunta a su núcleo y un
+    templates/models.md que menciona las siete Skills.
 """
 
 from __future__ import annotations
@@ -49,7 +51,13 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
     for skill in EXPECTED_SKILLS:
         core = cores_dir / skill / "SKILL.md"
         adapter = adapters_dir / skill / "SKILL.md"
+        prompt = root / "templates" / "prompts" / f"{skill}.md"
         problems: list[str] = []
+
+        if not prompt.is_file():
+            problems.append(f"falta {prompt.relative_to(root)}")
+        elif f"skills/{skill}/SKILL.md" not in prompt.read_text(encoding="utf-8"):
+            problems.append(f"el prompt no apunta a skills/{skill}/SKILL.md")
 
         if not core.is_file():
             problems.append(f"falta {core.relative_to(root)}")
@@ -92,6 +100,15 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{skill}: " + "; ".join(problems))
         else:
             passed.append(skill)
+
+    models = root / "templates" / "models.md"
+    if not models.is_file():
+        errors.append("falta templates/models.md")
+    else:
+        models_text = models.read_text(encoding="utf-8").lower()
+        for skill in EXPECTED_SKILLS:
+            if skill.lower() not in models_text:
+                errors.append(f"templates/models.md no menciona {skill}")
 
     # Adaptadores o núcleos que no estén en la lista oficial.
     for base, label in ((cores_dir, "núcleo"), (adapters_dir, "adaptador")):

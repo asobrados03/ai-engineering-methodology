@@ -10,7 +10,7 @@ Esta metodología toma como punto de partida el documento *Guía de Desarrollo d
 
 A partir de ahí, incorpora las capacidades de memoria persistente, revisión especializada y automatización progresiva del concepto Software Factory.
 
-> **Estado de implementación (v1):** están disponibles las siete Skills (`skills/`) y el adaptador OpenCode (`adapters/opencode/`). El `global-brain/`, las `templates/` y los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de la v1. La estructura real y las decisiones vigentes están en `README.md`.
+> **Estado de implementación (v1 / anexo v1.1):** están disponibles las siete Skills (`skills/`), el adaptador OpenCode (`adapters/opencode/`) y, como anexo operativo, los ejemplos de invocación y los modelos sugeridos en `templates/`. El `global-brain/`, las plantillas ADR/`story-plan`/`review-report`/`session-handoff` y los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de esta versión. La estructura real y las decisiones vigentes están en `README.md`.
 
 La metodología tendrá cuatro objetivos:
 

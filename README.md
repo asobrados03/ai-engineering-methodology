@@ -13,6 +13,7 @@ Este repositorio no es un laboratorio de experimentos: aquí vive solo la defini
 - `METHODOLOGY.md`: metodología v1.0. Es la fuente canónica del documento; el fichero externo `Metodología AI-Augmented Software Engineering.md` queda como copia sincronizada.
 - Núcleo portable y adaptador OpenCode disponibles para las siete Skills: `project-init`, `backlog`, `story`, `pair`, `brain`, `review` y `release`.
 - `backlog`, `story` y `pair` se portaron el 2026-11-27 desde `agent-engineering-lab` sin modificar su contenido metodológico: se conserva el texto original en inglés y el cambio fue estructural (núcleo sin frontmatter + adaptador que delega).
+- `templates/`: anexo operativo v1.1 con un ejemplo de invocación por Skill y modelos sugeridos por nivel de capacidad. No es metodología canónica: los prompts apuntan al núcleo.
 - Publicación en GitHub: repositorio listo para el push inicial como **v1.0.0** (sin publicar todavía). La validación en el laboratorio de referencia (`agent-engineering-lab`) se hará después de la publicación.
 
 ## Estructura real
@@ -25,7 +26,11 @@ ai-engineering-methodology/
 ├── .github/workflows/validate.yml  ← check de CI en push y PR
 ├── METHODOLOGY.md
 ├── setup.ps1 / setup.sh          ← instalación de adaptadores en un consumidor
-├── scripts/validate.py           ← coherencia núcleo/adaptador
+├── scripts/validate.py           ← coherencia núcleo/adaptador/plantillas
+├── templates/                    ← anexo v1.1: prompts de ejemplo y modelos
+│   ├── README.md
+│   ├── models.md
+│   └── prompts/<skill>.md × 7
 ├── skills/                       ← núcleo portable, sin frontmatter de herramienta
 │   ├── project-init/SKILL.md
 │   ├── backlog/SKILL.md
@@ -44,7 +49,7 @@ ai-engineering-methodology/
     └── release/SKILL.md
 ```
 
-`templates/` y `global-brain/` no existen todavía: las plantillas y el Global Brain quedan fuera del alcance de la v1.
+`global-brain/` no existe todavía: el Global Brain queda fuera del alcance de esta versión. Las plantillas ADR, `story-plan`, `review-report` y `session-handoff` que propone `METHODOLOGY.md` tampoco existen; `templates/` contiene solo los ejemplos de invocación y la guía de modelos del anexo v1.1.
 
 ## Puesta en marcha en un proyecto consumidor
 
@@ -76,7 +81,13 @@ python scripts/validate.py
 
 La comprobación verifica que existe cada par núcleo/adaptador, que el núcleo no tiene frontmatter, que el adaptador declara `name`, `description` y `disable-model-invocation: true`, y que delega en `<canonical_repo_path>/skills/<skill>/SKILL.md`. Devuelve código de salida 1 si encuentra algún problema.
 
-El workflow `.github/workflows/validate.yml` ejecuta esa comprobación en cada push y pull request y, además, prueba `setup.sh` en Ubuntu: instala los siete adaptadores en un consumidor temporal y verifica que no quede ningún placeholder sin resolver. Así se valida también la rama Linux, que no se puede probar desde Windows.
+El workflow `.github/workflows/validate.yml` ejecuta esa comprobación en cada push y pull request y, además, prueba `setup.sh` en Ubuntu: instala los siete adaptadores en un consumidor temporal y verifica que no quede ningún placeholder sin resolver. Así se valida también la rama Linux, que no se puede probar desde Windows. El validador también comprueba que exista un prompt por Skill que apunte a su núcleo y que `templates/models.md` mencione las siete Skills.
+
+## Plantillas y modelos sugeridos (anexo v1.1)
+
+`templates/README.md` explica el anexo, `templates/models.md` propone tres niveles de modelo (**R** alto razonamiento, **F** iteración rápida, **E** económico/determinista) con ejemplos de familia fechados y orientativos, y `templates/prompts/<skill>.md` contiene un ejemplo de invocación, la salida esperada y el nivel sugerido para cada Skill.
+
+Dos reglas: los prompts no repiten las reglas del núcleo (solo lo invocan), y el modelo no cambia los límites de la Skill: la aprobación sigue siendo humana, Pair nunca hace commits y Release no despliega. El nivel se ajusta con datos de calidad, latencia y coste, no por preferencia de modelo.
 
 ## Las siete Skills y su estado
 
