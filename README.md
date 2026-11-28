@@ -27,9 +27,13 @@ ai-engineering-methodology/
 ├── METHODOLOGY.md
 ├── setup.ps1 / setup.sh          ← instalación de adaptadores en un consumidor
 ├── scripts/validate.py           ← coherencia núcleo/adaptador/plantillas
-├── templates/                    ← anexo v1.1: prompts de ejemplo y modelos
+├── templates/                    ← anexo v1.1: prompts, modelos y plantillas operativas
 │   ├── README.md
 │   ├── models.md
+│   ├── ADR.md
+│   ├── story-plan.md
+│   ├── review-report.md
+│   ├── session-handoff.md
 │   └── prompts/<skill>.md × 7
 ├── skills/                       ← núcleo portable, sin frontmatter de herramienta
 │   ├── project-init/SKILL.md
@@ -49,7 +53,7 @@ ai-engineering-methodology/
     └── release/SKILL.md
 ```
 
-`global-brain/` no existe todavía: el Global Brain queda fuera del alcance de esta versión. Las plantillas ADR, `story-plan`, `review-report` y `session-handoff` que propone `METHODOLOGY.md` tampoco existen; `templates/` contiene solo los ejemplos de invocación y la guía de modelos del anexo v1.1.
+`global-brain/` no existe todavía: el Global Brain queda fuera del alcance de esta versión. Las plantillas operativas (ADR, `story-plan`, `review-report`, `session-handoff`) sí están disponibles en `templates/` como anexo v1.1.
 
 ## Puesta en marcha en un proyecto consumidor
 
@@ -86,6 +90,13 @@ El workflow `.github/workflows/validate.yml` ejecuta esa comprobación en cada p
 ## Plantillas y modelos sugeridos (anexo v1.1)
 
 `templates/README.md` explica el anexo, `templates/models.md` propone tres niveles de modelo (**R** alto razonamiento, **F** iteración rápida, **E** económico/determinista) con ejemplos de familia fechados y orientativos, y `templates/prompts/<skill>.md` contiene un ejemplo de invocación, la salida esperada y el nivel sugerido para cada Skill.
+
+Además, `templates/` incluye las plantillas operativas de la metodología:
+
+- `ADR.md` — registro de decisiones de arquitectura
+- `story-plan.md` — plan temporal de una historia (salida de `story`)
+- `review-report.md` — informe de revisión (salida de `review`)
+- `session-handoff.md` — contexto para recuperar el trabajo en la siguiente sesión
 
 Dos reglas: los prompts no repiten las reglas del núcleo (solo lo invocan), y el modelo no cambia los límites de la Skill: la aprobación sigue siendo humana, Pair nunca hace commits y Release no despliega. El nivel se ajusta con datos de calidad, latencia y coste, no por preferencia de modelo.
 

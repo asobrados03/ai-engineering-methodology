@@ -110,6 +110,17 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
             if skill.lower() not in models_text:
                 errors.append(f"templates/models.md no menciona {skill}")
 
+    REMAINING_TEMPLATES = (
+        "ADR.md",
+        "story-plan.md",
+        "review-report.md",
+        "session-handoff.md",
+    )
+    for template_name in REMAINING_TEMPLATES:
+        template_file = root / "templates" / template_name
+        if not template_file.is_file():
+            errors.append(f"falta plantilla {template_file.relative_to(root)}")
+
     # Adaptadores o núcleos que no estén en la lista oficial.
     for base, label in ((cores_dir, "núcleo"), (adapters_dir, "adaptador")):
         if not base.is_dir():
