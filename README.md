@@ -27,6 +27,12 @@ ai-engineering-methodology/
 ├── METHODOLOGY.md
 ├── setup.ps1 / setup.sh          ← instalación de adaptadores en un consumidor
 ├── scripts/validate.py           ← coherencia núcleo/adaptador/plantillas
+├── global-brain/                 ← memoria transversal del desarrollador
+│   ├── BRAIN.md
+│   ├── methodology.md
+│   ├── engineering-principles.md
+│   ├── preferences.md
+│   └── lessons-learned.md
 ├── templates/                    ← anexo v1.1: prompts, modelos y plantillas operativas
 │   ├── README.md
 │   ├── models.md
@@ -53,7 +59,7 @@ ai-engineering-methodology/
     └── release/SKILL.md
 ```
 
-`global-brain/` no existe todavía: el Global Brain queda fuera del alcance de esta versión. Las plantillas operativas (ADR, `story-plan`, `review-report`, `session-handoff`) sí están disponibles en `templates/` como anexo v1.1.
+Las plantillas operativas (ADR, `story-plan`, `review-report`, `session-handoff`) están disponibles en `templates/` como anexo v1.1. El `global-brain/` vive aquí como memoria transversal del desarrollador; cada proyecto consumidor tendrá su propio `.ai/BRAIN.md` (Project Brain).
 
 ## Puesta en marcha en un proyecto consumidor
 

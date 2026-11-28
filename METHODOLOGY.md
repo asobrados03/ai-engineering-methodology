@@ -10,7 +10,7 @@ Esta metodología toma como punto de partida el documento *Guía de Desarrollo d
 
 A partir de ahí, incorpora las capacidades de memoria persistente, revisión especializada y automatización progresiva del concepto Software Factory.
 
-> **Estado de implementación (v1 / anexo v1.1):** están disponibles las siete Skills (`skills/`), el adaptador OpenCode (`adapters/opencode/`) y, como anexo operativo, los ejemplos de invocación, los modelos sugeridos y las plantillas operativas (ADR, story-plan, review-report, session-handoff) en `templates/`. El `global-brain/` y los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de esta versión. La estructura real y las decisiones vigentes están en `README.md`.
+> **Estado de implementación (v1 / anexo v1.1):** están disponibles las siete Skills (`skills/`), el adaptador OpenCode (`adapters/opencode/`), el `global-brain/` con memoria transversal del desarrollador y, como anexo operativo, los ejemplos de invocación, los modelos sugeridos y las plantillas operativas (ADR, story-plan, review-report, session-handoff) en `templates/`. Los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de esta versión. La estructura real y las decisiones vigentes están en `README.md`.
 
 La metodología tendrá cuatro objetivos:
 
@@ -128,19 +128,26 @@ Organización propuesta, que separa las instrucciones reutilizables, la memoria 
 
 ### 3.1. Repositorio independiente: `ai-engineering-methodology`
 
+Estructura real de la v1 (anáx v1.1 para lo marcado como tal):
+
 ```text
 ai-engineering-methodology/
 │
 ├── README.md
+├── LICENSE
+├── .gitignore
+├── METHODOLOGY.md
+├── setup.ps1 / setup.sh
+├── scripts/validate.py
 │
-├── global-brain/
+├── global-brain/                 ← memoria transversal del desarrollador (v1.1)
 │   ├── BRAIN.md
 │   ├── methodology.md
 │   ├── engineering-principles.md
 │   ├── preferences.md
 │   └── lessons-learned.md
 │
-├── skills/
+├── skills/                       ← núcleo portable (v1)
 │   ├── project-init/
 │   │   └── SKILL.md
 │   ├── backlog/
@@ -156,18 +163,42 @@ ai-engineering-methodology/
 │   └── release/
 │       └── SKILL.md
 │
-├── templates/
+├── adapters/opencode/            ← adaptador OpenCode (v1)
+│   ├── project-init/
+│   │   └── SKILL.md
+│   ├── backlog/
+│   │   └── SKILL.md
+│   ├── story/
+│   │   └── SKILL.md
+│   ├── pair/
+│   │   └── SKILL.md
+│   ├── brain/
+│   │   └── SKILL.md
+│   ├── review/
+│   │   └── SKILL.md
+│   └── release/
+│       └── SKILL.md
+│
+├── templates/                    ← anexo operativo (v1.1)
+│   ├── README.md
+│   ├── models.md
 │   ├── ADR.md
 │   ├── story-plan.md
 │   ├── review-report.md
-│   └── session-handoff.md
+│   ├── session-handoff.md
+│   └── prompts/
+│       ├── project-init.md
+│       ├── backlog.md
+│       ├── story.md
+│       ├── pair.md
+│       ├── brain.md
+│       ├── review.md
+│       └── release.md
 │
-└── adapters/
-    ├── generic/
-    ├── opencode/
-    ├── claude-code/
-    └── codex/
+└── .github/workflows/validate.yml
 ```
+
+Los adaptadores `generic`, `claude-code` y `codex` son **diseño propuesto** para versiones futuras, no contenido de esta versión.
 
 Este repositorio sería la referencia metodológica del desarrollador, no una dependencia que cada proyecto tenga que instalar o ejecutar.
 
@@ -716,8 +747,8 @@ No se construye todo el sistema antes de empezar a trabajar.
 
 - Crear el repositorio de metodología.
 - Documentar principios fundamentales.
-- Crear Global Brain.
-- Crear las plantillas ADR.
+- Crear Global Brain (hecho: `global-brain/` en este repositorio).
+- Crear las plantillas ADR (hecho: anexo v1.1 en `templates/`).
 - Definir la estructura Project Brain.
 - Adaptar las Skills originales Backlog, Story y Pair.
 
