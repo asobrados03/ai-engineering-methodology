@@ -866,4 +866,8 @@ La combinación de Vertical Slices, TDD, memoria persistente y autonomía progre
 
 Y hay una distinción importante: esta metodología no pretende convertir al desarrollador en un supervisor de agentes que ya no programa, sino en un ingeniero capaz de diseñar, implementar, verificar y, cuando tenga sentido, orquestar sistemas de desarrollo asistidos por IA.
 
-**Recomendación concreta:** construir primero el repositorio `ai-engineering-methodology` con la estructura propuesta, las reglas del Global Brain y las siete Skills. Después probarlo en un proyecto real antes de introducir orquestación multiagente. Esa validación será mucho más valiosa que diseñar una fábrica teórica sin haber demostrado todavía que sus procesos funcionan.
+**Recomendación concreta para la implantación:**
+
+1. Usar este repositorio (`ai-engineering-methodology`) como punto de partida. Ya contiene la estructura propuesta, el Global Brain (`global-brain/`), las siete Skills (`skills/` + `adapters/opencode/`), las plantillas operativas (`templates/`), los modelos sugeridos y el instalador para consumidores (`setup.ps1` / `setup.sh`).
+2. Probarlo en un proyecto real antes de introducir orquestación multiagente. Recorrer al menos una historia completa (Project-Init → Backlog → Story → Pair → Review → Release → Knowledge Update) y ajustar la metodología según los resultados.
+3. Esa validación práctica será mucho más valiosa que diseñar una fábrica teórica sin haber demostrado todavía que sus procesos funcionan.
