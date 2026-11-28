@@ -1,6 +1,6 @@
 # AI-Augmented Software Engineering
 
-> **METODOLOGÍA DE DESARROLLO · VERSIÓN 1.0**
+> **METODOLOGÍA DE DESARROLLO · Versión 1.2.0**
 
 **Enfoque:** Vertical Slices + Augmented Coding + Persistent Memory + Progressive Agentic Automation.
 
@@ -10,7 +10,7 @@ Esta metodología toma como punto de partida el documento *Guía de Desarrollo d
 
 A partir de ahí, incorpora las capacidades de memoria persistente, revisión especializada y automatización progresiva del concepto Software Factory.
 
-> **Estado de implementación (v1 / anexo v1.1):** están disponibles las siete Skills (`skills/`), el adaptador OpenCode (`adapters/opencode/`), el `global-brain/` con memoria transversal del desarrollador y, como anexo operativo, los ejemplos de invocación, los modelos sugeridos y las plantillas operativas (ADR, story-plan, review-report, session-handoff) en `templates/`. Los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de esta versión. La estructura real y las decisiones vigentes están en `README.md`.
+> **Estado actual de la implementación:** están disponibles las siete Skills (`skills/`), el adaptador OpenCode (`adapters/opencode/`), el `global-brain/` con memoria transversal del desarrollador y, como anexo operativo, los ejemplos de invocación, los modelos sugeridos y las plantillas operativas (ADR, story-plan, review-report, session-handoff) en `templates/`. Los adaptadores `generic`, `claude-code` y `codex` que aparecen más adelante son **diseño propuesto**, no contenido de esta versión. La estructura real y las decisiones vigentes están en `README.md`.
 
 La metodología tendrá cuatro objetivos:
 
@@ -128,7 +128,7 @@ Organización propuesta, que separa las instrucciones reutilizables, la memoria 
 
 ### 3.1. Repositorio independiente: `ai-engineering-methodology`
 
-Estructura real de la v1 (anáx v1.1 para lo marcado como tal):
+Estructura actual del repositorio:
 
 ```text
 ai-engineering-methodology/
@@ -140,14 +140,14 @@ ai-engineering-methodology/
 ├── setup.ps1 / setup.sh
 ├── scripts/validate.py
 │
-├── global-brain/                 ← memoria transversal del desarrollador (v1.1)
+├── global-brain/                 ← memoria transversal del desarrollador
 │   ├── BRAIN.md
 │   ├── methodology.md
 │   ├── engineering-principles.md
 │   ├── preferences.md
 │   └── lessons-learned.md
 │
-├── skills/                       ← núcleo portable (v1)
+├── skills/                       ← núcleo portable
 │   ├── project-init/
 │   │   └── SKILL.md
 │   ├── backlog/
@@ -163,7 +163,7 @@ ai-engineering-methodology/
 │   └── release/
 │       └── SKILL.md
 │
-├── adapters/opencode/            ← adaptador OpenCode (v1)
+├── adapters/opencode/            ← adaptador OpenCode
 │   ├── project-init/
 │   │   └── SKILL.md
 │   ├── backlog/
@@ -179,7 +179,7 @@ ai-engineering-methodology/
 │   └── release/
 │       └── SKILL.md
 │
-├── templates/                    ← anexo operativo (v1.1)
+├── templates/                    ← anexo operativo: prompts, modelos y plantillas
 │   ├── README.md
 │   ├── models.md
 │   ├── ADR.md
@@ -748,7 +748,7 @@ No se construye todo el sistema antes de empezar a trabajar.
 - Crear el repositorio de metodología.
 - Documentar principios fundamentales.
 - Crear Global Brain (hecho: `global-brain/` en este repositorio).
-- Crear las plantillas ADR (hecho: anexo v1.1 en `templates/`).
+- Crear las plantillas ADR (hecho: `templates/`).
 - Definir la estructura Project Brain.
 - Adaptar las Skills originales Backlog, Story y Pair.
 

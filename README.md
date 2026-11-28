@@ -10,11 +10,11 @@ Este repositorio no es un laboratorio de experimentos: aquí vive solo la defini
 
 ## Estado real de la v1
 
-- `METHODOLOGY.md`: metodología v1.0. Es la fuente canónica del documento; el fichero externo `Metodología AI-Augmented Software Engineering.md` queda como copia sincronizada.
+- `METHODOLOGY.md`: metodología versión 1.2.0. Es la fuente canónica del documento; el fichero externo `Metodología AI-Augmented Software Engineering.md` queda como copia sincronizada.
 - Núcleo portable y adaptador OpenCode disponibles para las siete Skills: `project-init`, `backlog`, `story`, `pair`, `brain`, `review` y `release`.
 - `backlog`, `story` y `pair` se portaron el 2026-11-27 desde `agent-engineering-lab` sin modificar su contenido metodológico: se conserva el texto original en inglés y el cambio fue estructural (núcleo sin frontmatter + adaptador que delega).
-- `templates/`: anexo operativo v1.1 con un ejemplo de invocación por Skill y modelos sugeridos por nivel de capacidad. No es metodología canónica: los prompts apuntan al núcleo.
-- Publicación en GitHub: repositorio listo para el push inicial como **v1.0.0** (sin publicar todavía). La validación en el laboratorio de referencia (`agent-engineering-lab`) se hará después de la publicación.
+- `templates/`: anexo operativo con ejemplos de invocación por Skill, modelos sugeridos por nivel de capacidad y plantillas operativas. No es metodología canónica: los prompts apuntan al núcleo.
+- Publicación en GitHub: repositorio listo para publicar como versión 1.2.0. La validación en el laboratorio de referencia (`agent-engineering-lab`) se hará después de la publicación.
 
 ## Estructura real
 
@@ -33,7 +33,7 @@ ai-engineering-methodology/
 │   ├── engineering-principles.md
 │   ├── preferences.md
 │   └── lessons-learned.md
-├── templates/                    ← anexo v1.1: prompts, modelos y plantillas operativas
+├── templates/                    ← anexo: prompts, modelos y plantillas operativas
 │   ├── README.md
 │   ├── models.md
 │   ├── ADR.md
@@ -59,7 +59,7 @@ ai-engineering-methodology/
     └── release/SKILL.md
 ```
 
-Las plantillas operativas (ADR, `story-plan`, `review-report`, `session-handoff`) están disponibles en `templates/` como anexo v1.1. El `global-brain/` vive aquí como memoria transversal del desarrollador; cada proyecto consumidor tendrá su propio `.ai/BRAIN.md` (Project Brain).
+Las plantillas operativas (ADR, `story-plan`, `review-report`, `session-handoff`) están disponibles en `templates/` como anexo operativo. El `global-brain/` vive aquí como memoria transversal del desarrollador; cada proyecto consumidor tendrá su propio `.ai/BRAIN.md` (Project Brain).
 
 ## Puesta en marcha en un proyecto consumidor
 
@@ -93,7 +93,7 @@ La comprobación verifica que existe cada par núcleo/adaptador, que el núcleo 
 
 El workflow `.github/workflows/validate.yml` ejecuta esa comprobación en cada push y pull request y, además, prueba `setup.sh` en Ubuntu: instala los siete adaptadores en un consumidor temporal y verifica que no quede ningún placeholder sin resolver. Así se valida también la rama Linux, que no se puede probar desde Windows. El validador también comprueba que exista un prompt por Skill que apunte a su núcleo y que `templates/models.md` mencione las siete Skills.
 
-## Plantillas y modelos sugeridos (anexo v1.1)
+## Plantillas y modelos sugeridos
 
 `templates/README.md` explica el anexo, `templates/models.md` propone tres niveles de modelo (**R** alto razonamiento, **F** iteración rápida, **E** económico/determinista) con ejemplos de familia fechados y orientativos, y `templates/prompts/<skill>.md` contiene un ejemplo de invocación, la salida esperada y el nivel sugerido para cada Skill.
 
