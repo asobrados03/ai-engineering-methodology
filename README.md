@@ -139,6 +139,7 @@ Project-Init → Backlog → Story → Pair → Review → Release → Knowledge
 ```
 
 - `Project-Init` crea el índice; si ya existe `.ai/`, no lo sobrescribe sin autorización.
+- `Backlog` divide una idea en historias verticales pequeñas, sin criterios de aceptación ni detalles de implementación.
 - `Story` produce un `plan.md` temporal aprobado por el desarrollador.
 - `Pair` implementa en ciclos Red → Green → Refactor y propone el commit; no lo ejecuta.
 - `Review` genera un informe informativo; no modifica código ni bloquea integraciones.
