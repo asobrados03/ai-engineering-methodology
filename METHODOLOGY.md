@@ -468,7 +468,7 @@ Se incorpora una regla nueva: si la historia contradice una decisión arquitect�
 
 *Skill original*
 
-Esta fase conserva prácticamente intacto el procedimiento original.
+La [Skill Pair](skills/pair/SKILL.md) pide aprobación de la lista de pruebas y se detiene tras un ciclo salvo autorización para un lote. Las condiciones de parada se mantienen durante el lote.
 
 #### Ciclo TDD
 
@@ -493,7 +493,7 @@ Procedimiento:
 
 Se mantienen las tres alarmas originales:
 
-- Detener los bucles de correcciones tras dos o tres intentos fallidos.
+- Detener los bucles de correcciones tras dos intentos sin alcanzar el verde.
 - Evitar código no solicitado y abstracciones prematuras.
 - Impedir que la IA debilite o modifique tests existentes para conseguir un resultado satisfactorio.
 
@@ -505,7 +505,7 @@ Se mantienen las tres alarmas originales:
 
 **Objetivo:** verificar que la implementación satisface los requisitos y no introduce regresiones.
 
-Se separan dos tipos de revisión:
+La [Skill Review](skills/review/SKILL.md) aplica la [receta del proyecto](templates/README.md#receta-de-verificación-por-proyecto) al alcance acordado. Registra las evidencias por criterio y deja pendientes los controles sin evidencia válida. Elige las verificaciones pertinentes entre las siguientes.
 
 **Verificación determinista:**
 
@@ -546,9 +546,9 @@ Procedimiento:
 7. Obtener aprobaciones necesarias.
 8. Integrar y desplegar según las políticas del proyecto.
 
-La IA puede preparar una Pull Request, pero no debe poder saltarse las protecciones de Git ni las aprobaciones obligatorias.
+La [Skill Release](skills/release/SKILL.md) emite un informe. Comprueba que las evidencias de Review y los controles obligatorios siguen vigentes para el objetivo y los criterios acordados. Distingue la autorización para preparar la solicitud de la aprobación definitiva para integrar. Si cambia el objetivo o el acuerdo, las decisiones anteriores pierden vigencia.
 
-> **Decisión v1 (auditoría 2026-11-27):** el alcance implementado de Release es solo preparación y control: comprueba criterios, evidencias de Review, protecciones verificables localmente y aprobación humana explícita, y genera un informe. No ejecuta commits, push, merges, CI/CD, creación de PRs, despliegues ni resolución de bloqueos. Los pasos 5-8 anteriores describen el proceso del proyecto, no acciones automáticas de la Skill; los ejecuta el desarrollador.
+El equipo y sus herramientas ejecutan el proceso de entrega. Quedan fuera de Release la escritura en Git, la apertura de solicitudes, la ejecución de CI/CD, los cambios de protecciones, la integración y el despliegue.
 
 ### Fase 6. Knowledge Update
 
@@ -674,12 +674,12 @@ Esta es la biblioteca oficial de la metodología.
 | Skill          | Responsabilidad                      | Entrada           | Salida              |
 | -------------- | ------------------------------------ | ----------------- | ------------------- |
 | `Project-Init` | Comprender e inicializar el proyecto | Repositorio       | Project Brain       |
-| `Backlog`      | Definir el MVP                       | Idea              | `backlog.md`        |
+| `Backlog`      | Dividir una iniciativa en historias  | Idea              | Propuesta de backlog |
 | `Story`        | Refinar una historia                 | Historia          | `plan.md`           |
 | `Pair`         | Implementar con TDD                  | Plan + código     | Vertical Slice      |
 | `Brain`        | Gestionar conocimiento               | Evidencias        | Memoria actualizada |
-| `Review`       | Verificar cambios                    | Diff + tests      | Informe de revisión |
-| `Release`      | Integrar y entregar                  | Cambios aprobados | PR / Release        |
+| `Review`       | Verificar cambios                    | Alcance, criterios y receta | Informe de revisión |
+| `Release`      | Evaluar la entrega                   | Objetivo, criterios, Review y controles | Dictamen de entrega |
 
 `Project-Init` se mantiene separada de `Brain`: inicializar un proyecto y mantener su memoria son responsabilidades diferentes.
 
@@ -697,10 +697,12 @@ flowchart TD
     B --> C("Story")
     C --> D("Pair + TDD")
     D --> E("Review")
-    E --> F{"¿Aprobado?"}
-    F -- "No" --> D
-    F -- "Sí" --> G("Release")
-    G --> H("Knowledge Update (Brain)")
+    E --> F{"¿Requiere correcciones?"}
+    F -- "Sí" --> D
+    F -- "No" --> G("Release")
+    G --> K{"¿Historia lista para cerrar?"}
+    K -- "No" --> L("Atender pendientes y reevaluar")
+    K -- "Sí" --> H("Knowledge Update (Brain)")
     H --> I{"¿Quedan historias?"}
     I -- "Sí" --> C
     I -- "No" --> J("Proyecto actualizado")

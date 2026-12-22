@@ -4,21 +4,31 @@
 
 ## Resumen ejecutivo
 
-Estado general de los cambios, archivos inspeccionados y veredictos principales (paso / fallo / no ejecutado).
+Estado general, criterios evaluados y controles previos pendientes.
 
-## Cambios identificados respecto a HEAD
+## Alcance
 
-| Archivo | Estado | Preparado (staged) |
+- Acuerdo y revisión de los criterios
+- Base y punta revisadas, objetivo probado y, para cambios locales, referencia al contenido revisado e indicación de que el informe es provisional
+- Exclusiones y motivo
+
+| Archivo | Cambio observado | Procedencia |
 |---|---|---|
-| `<ruta>` | modificado / añadido / eliminado | sí / no |
+| `<ruta>` | modificado / añadido / eliminado | intervalo / índice / árbol de trabajo / sin seguimiento |
 
-## Verificaciones deterministas
+## Verificaciones
 
-| Herramienta | Comando | Resultado | Rutas de archivo |
-|---|---|---|---|
-| `<pytest/uv/...>` | `<comando>` | paso / fallo / no ejecutado | `<ruta>` |
+Usa los estados definidos en el [núcleo de Review](../skills/review/SKILL.md).
 
-Si una herramienta no está disponible, indicarlo expresamente como **no ejecutado** sin atribuirle resultado paso/fallo.
+| Criterio y revisión | Control y obligatoriedad | Receta y resultado esperado | Ejecución o motivo de omisión | Resultado observado y estado | Evidencia |
+|---|---|---|---|---|---|
+| `<criterio y revisión>` | `<control y cuándo se exige>` | `<referencia y expectativa>` | `<ejecutado, no ejecutado o evidencia previa>` | `<resultado, estado y motivo>` | `<referencia saneada y alcance probado>` |
+
+Cuando corresponda, vincula al control los siguientes datos.
+
+- Confirmación manual, con persona o rol identificable, procedencia, contexto y observación.
+- Valor o referencia de integridad, con el objeto y la revisión a los que corresponde.
+- Reutilización de evidencia, con su referencia original y el motivo por el que sigue siendo pertinente.
 
 ## Revisión asistida por IA
 

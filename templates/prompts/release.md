@@ -7,17 +7,18 @@
 ```text
 Usa la skill release sobre <RUTA_DEL_PROYECTO>.
 Sigue las reglas de skills/release/SKILL.md del repositorio canónico.
-Comprueba los cambios pendientes respecto a HEAD, su fuente de criterios y
-la correspondencia exacta con las evidencias de review. Verifica solo las
-protecciones locales; marca las remotas como «no verificado».
-Pídime la aprobación explícita antes de reportar la entrega como lista y
-genera el informe de entrega. No hagas commits, push, merges ni despliegues.
+Objetivo de entrega: <BASE_Y_PUNTA_O_REFERENCIA_AL_CONTENIDO_LOCAL>.
+Criterios vigentes: <FUENTE_Y_REVISION_DEL_ACUERDO>.
+Informe de Review: <REFERENCIA_AL_INFORME>.
+Controles del proyecto: <RECETA_O_REFERENCIA>.
+Genera el informe de entrega aplicando las decisiones humanas y los límites
+del núcleo.
 ```
 
 ## Salida esperada
 
-Informe de entrega que declara la entrega «lista» o «bloqueada» con motivos y rutas concretas. Nunca ejecuta la integración.
+Informe informativo con uno de los dictámenes del núcleo: avance bloqueado, solicitud de integración preparable con integración pendiente o apto para integrar. Incluye motivo y siguiente paso.
 
 ## Modelo sugerido
 
-**E** (económico): es control formal, no creatividad. La aprobación la das tú, no la infiere el modelo. Ver `templates/models.md`.
+**E** (económico) para el control formal. Las decisiones de preparación e integración corresponden a la persona responsable. Ver [modelos](../models.md).
