@@ -7,15 +7,16 @@
 ```text
 Usa la skill review sobre <RUTA_DEL_PROYECTO>.
 Sigue las reglas de skills/review/SKILL.md del repositorio canónico.
-Revisa los cambios pendientes respecto a HEAD: ejecuta solo las verificaciones
-deterministas disponibles en el repositorio, marca como «no ejecutado» lo que
-falte y genera un informe en Markdown con hallazgos vinculados a rutas concretas.
-No modifiques código ni intentes corregir los hallazgos.
+Alcance: <BASE_Y_PUNTA_O_CAMBIOS_LOCALES>.
+Exclusiones acordadas: <EXCLUSIONES>.
+Criterios y receta del proyecto: <CRITERIOS_Y_RECETA_O_REFERENCIA>.
+Evidencia previa si existe: <REFERENCIA>.
+Entrega el informe usando templates/review-report.md del repositorio canónico.
 ```
 
 ## Salida esperada
 
-Informe de revisión con evidencias, incidencias y recomendaciones; solo lectura.
+Informe de revisión con alcance, resultados vinculados a los criterios y hallazgos.
 
 ## Modelo sugerido
 

@@ -5,13 +5,13 @@
 ## Prompt de ejemplo
 
 ```text
-Usa la skill pair con el plan aprobado en plan.md. Tú eres el Driver y yo el Navigator.
-Sigue las reglas de skills/pair/SKILL.md del repositorio canónico.
-Propón primero la lista de tests (solo nombres y nivel) y espera mi aprobación.
-Después trabaja de uno en uno: escribe un test, muestra que falla, espera,
-escribe el código mínimo, muestra que pasa y para.
-No modifiques tests existentes ni hagas commits: dime cuándo es buen punto
-y propón el mensaje; el commit lo hago yo.
+Usa skills/pair/SKILL.md del canónico con el plan aprobado en plan.md.
+Propón la lista de pruebas (nombres y nivel) para mi aprobación.
+Después de aprobarla, completa un ciclo conforme al núcleo y muestra el rojo y el verde.
+
+Para autorizar un lote, te indicaré «haz N ciclos» o «ejecuta la lista aprobada completa».
+En el segundo caso, N es el número de ciclos pendientes de la lista aprobada.
+Aplica las paradas del núcleo. Tramita los permisos técnicos del cliente por separado.
 ```
 
 ## Salida esperada
